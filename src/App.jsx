@@ -158,13 +158,14 @@ function importWords(text, isCSV, custom, batchLabel = "auto") {
 
 const mix = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 const dayKey = (n = 0) => new Date(Date.now() - n * 864e5).toDateString();
-function speak(text, rate = 1) {
+function speak(text, rate = 1, onDone) {
   if (!window.speechSynthesis) return;
   speechSynthesis.cancel();
   const s = new SpeechSynthesisUtterance(text);
   const vs = speechSynthesis.getVoices();
   s.voice = vs.find(v => v.lang === "en-GB") || vs.find(v => v.lang === "en-US") || null;
   s.lang = s.voice?.lang || "en-GB"; s.rate = rate;
+  if (onDone) { s.onend = s.onerror = () => { s.onend = s.onerror = null; onDone(); }; window.__utterance = s; } // 保留引用，避免部分浏览器不触发 onend
   speechSynthesis.speak(s);
 }
 
@@ -196,6 +197,13 @@ const CSS = `
 .scroll{overflow-y:auto;min-height:0;scroll-behavior:smooth;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;overflow-wrap:anywhere}
 .pulse{animation:p 1.4s infinite}@keyframes p{50%{box-shadow:0 0 0 14px rgba(88,204,2,.2)}}
 .up{animation:u .25s}@keyframes u{from{transform:translateY(100%)}}
+.node{width:76px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--c);border:0 solid var(--s);border-bottom-width:8px}
+.node:active{transform:translateY(5px);border-bottom-width:3px}
+.lock{--c:#e5e5e5;--s:#b7b7b7;color:#afafaf}
+.ring{padding:8px;border:6px solid #e5e5e5;border-radius:50%}
+.bubble{position:relative;margin-bottom:12px;padding:6px 16px;background:#fff;border:2px solid #e5e5e5;border-radius:12px;font-weight:800;color:#58CC02;animation:bob 1.2s ease-in-out infinite}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;margin-left:-5px;background:#fff;border:solid #e5e5e5;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes bob{50%{transform:translateY(-6px)}}
 .conf{position:fixed;top:-20px;animation:f 2.5s forwards;pointer-events:none}@keyframes f{to{transform:translateY(105vh) rotate(720deg)}}`;
 
 const Audio = ({ text }) => (
@@ -235,6 +243,7 @@ function Match({ q, onMiss, onDone }) {
 function Quiz({ init, practice, hearts, onRight, onWrong, onExit, onFinish }) {
   const [queue, setQueue] = useState(init), [res, setRes] = useState(null), [typed, setTyped] = useState("");
   const [n, setN] = useState(0), [combo, setCombo] = useState(0), [turn, setTurn] = useState(0);
+  const [pick, setPick] = useState("");
   const q = queue[0];
   useEffect(() => { if (q?.audio) speak(q.audio); }, [turn]);
   const check = val => {
@@ -248,7 +257,7 @@ function Quiz({ init, practice, hearts, onRight, onWrong, onExit, onFinish }) {
     if (!practice && hearts <= 0) return onExit();
     const rest = res.good ? queue.slice(1) : [...queue.slice(1), q];
     if (!rest.length) return onFinish();
-    setQueue(rest); setRes(null); setTyped(""); setTurn(turn + 1);
+    setQueue(rest); setRes(null); setTyped(""); setPick(""); setTurn(turn + 1);
   };
   return (
     <div className="max-w-xl mx-auto p-4 pb-64">
@@ -265,10 +274,16 @@ function Quiz({ init, practice, hearts, onRight, onWrong, onExit, onFinish }) {
       ) : q.type === "spell" ? (
         <div className="flex flex-col gap-3">
           <input className="opt text-center" value={typed} disabled={!!res} aria-label="拼写单词" autoCapitalize="off" spellCheck={false} onChange={e => setTyped(e.target.value)} onKeyDown={e => e.key === "Enter" && !e.nativeEvent.isComposing && check(typed)} />
-          <button className="btn g" disabled={!!res} onClick={() => check(typed)}>检查</button>
         </div>
       ) : (
-        <div className="grid gap-3">{q.options.map(o => <button key={o} disabled={!!res} className={`opt ${res && o === q.answer ? "good" : res?.val === o ? "bad" : ""}`} onClick={() => check(o)}>{o}</button>)}</div>
+        <div className="grid gap-3">{q.options.map(o => <button key={o} disabled={!!res} className={`opt ${res && o === q.answer ? "good" : res?.val === o ? "bad" : !res && pick === o ? "sel" : ""}`} onClick={() => setPick(o)}>{o}</button>)}</div>
+      )}
+      {!res && q.type !== "match" && (
+        <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t-2 border-gray-200 z-30">
+          <div className="max-w-xl mx-auto">
+            <button className={`btn w-full ${(q.type === "spell" ? typed.trim() : pick) ? "g" : "n"}`} disabled={!(q.type === "spell" ? typed.trim() : pick)} onClick={() => check(q.type === "spell" ? typed : pick)}>检查</button>
+          </div>
+        </div>
       )}
       {res && (
         <div className="up fixed bottom-0 left-0 right-0 p-4 z-30" style={{ background: res.good ? "#d7ffb8" : "#ffdfe0" }}>
@@ -283,14 +298,77 @@ function Quiz({ init, practice, hearts, onRight, onWrong, onExit, onFinish }) {
   );
 }
 
+function LearnPath({ done, onStart }) {
+  const [open, setOpen] = useState(null);
+  const sections = RAW.map(([title], u) => ({ title, ids: [u * 2, u * 2 + 1] }));
+  if (LEVELS.length > 6) sections.push({ title: "自动 / 导入词汇", ids: LEVELS.slice(6).map((_, i) => i + 6) });
+  return (
+    <div className="max-w-md mx-auto">
+      {sections.map(({ title, ids }, u) => {
+        const tone = ["g", "b", "y", "r"][u];
+        const cleared = ids.every(i => i < done);
+        return (
+          <section key={title} className="mb-6">
+            <div className={`btn ${tone}`}>
+              <p className="text-xs opacity-80">第 {u + 1} 单元</p>
+              <h2 className="text-lg font-extrabold">{title.replace(/^Unit \d+ /, "")}</h2>
+            </div>
+            <div className="flex flex-col items-center gap-5 py-10">
+              {ids.map(i => {
+                const passed = i < done, cur = i === done, locked = i > done;
+                const x = [0, 44, 70, 44, 0, -44, -70, -44][i % 8];
+                return (
+                  <div key={i} className="flex flex-col items-center w-full">
+                    <div className="relative flex flex-col items-center" style={{ transform: `translateX(${x}px)` }}>
+                      {cur && open !== i && <span className="bubble">开始</span>}
+                      <div className={cur ? "ring" : ""}>
+                        <button aria-label={`第 ${i + 1} 关`} aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)} className={`node ${passed ? "y" : cur ? tone : "lock"}`}>
+                          {passed ? <Check size={34} strokeWidth={4} /> : cur ? <Star size={34} fill="currentColor" /> : <Lock size={28} />}
+                        </button>
+                      </div>
+                    </div>
+                    {open === i && (
+                      <div className={`btn ${locked ? "n" : tone} w-64 mt-4 text-center`}>
+                        <p>第 {i + 1} 关 · {LEVELS[i].length} 个词</p>
+                        {locked ? <p className="text-sm">完成前面的关卡即可解锁</p> :
+                          <button className="opt w-full mt-2" onClick={() => onStart(i)}>{passed ? "再练一次" : "开始学习"}</button>}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              <span className="text-5xl" role="img" aria-label={cleared ? "单元完成" : "单元未完成"} style={{ filter: cleared ? "none" : "grayscale(1)", opacity: cleared ? 1 : 0.45 }}>{cleared ? "🏆" : "🎁"}</span>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
 function Cards({ s, mark }) {
   const [unit, setUnit] = useState(-1);
   const build = u => WORDS.filter(w => (u < 0 || w.u === u) && s.words[w.id] !== "known").map(w => w.id);
   const [queue, setQueue] = useState(() => build(-1)), [flip, setFlip] = useState(false), [show, setShow] = useState(false);
+  const [playing, setPlaying] = useState(false), [shuffled, setShuffled] = useState(false);
+  const [times, setTimes] = useState(2), [gap, setGap] = useState(2), [tick, setTick] = useState(0);
   const list = WORDS.filter(w => unit < 0 || w.u === unit);
   const known = list.filter(w => s.words[w.id] === "known").length;
   const w = byId[queue[0]];
-  const choose = u => { setUnit(u); setQueue(build(u)); setFlip(false); setShow(false); };
+  const choose = u => { setUnit(u); setQueue(shuffled ? mix(build(u)) : build(u)); setFlip(false); setShow(false); };
+  const toggleShuffle = () => { setQueue(shuffled ? build(unit) : mix(build(unit))); setShuffled(!shuffled); setShow(false); };
+  // 循环播放：读完当前词后把它移到队尾，不改变掌握状态
+  useEffect(() => {
+    if (!playing || !w) return;
+    let count = 0, timer, stopped = false;
+    const play = () => speak(w.word, 1, () => {
+      if (stopped) return;
+      if (++count < times) timer = setTimeout(play, 700);
+      else timer = setTimeout(() => { setQueue(q => [...q.slice(1), q[0]]); setTick(t => t + 1); }, gap * 1000);
+    });
+    play();
+    return () => { stopped = true; clearTimeout(timer); window.speechSynthesis?.cancel(); };
+  }, [playing, w?.id, times, gap, tick]);
   const rate = r => {
     mark(w, r);
     const rest = queue.slice(1);
@@ -303,6 +381,14 @@ function Cards({ s, mark }) {
     <div className="max-w-md mx-auto">
       <div className="flex flex-wrap gap-2 mb-3">{[["全部", -1], ["租房", 0], ["图书馆", 1], ["环保", 2], ["自动/导入", 3]].filter(([, u]) => u !== 3 || WORDS.some(w => w.u === 3)).map(([t, u]) => <button key={t} className={`opt ${unit === u ? "sel" : ""}`} onClick={() => choose(u)}>{t}</button>)}</div>
       <Bar v={list.length ? (known / list.length) * 100 : 0} /><p className="text-sm text-gray-500 my-2">已掌握 {known}/{list.length}</p>
+      <div className="grid grid-cols-2 gap-2 mb-2">
+        <button className={`btn ${playing ? "r" : "g"}`} disabled={!w} onClick={() => setPlaying(!playing)}>{playing ? "⏸ 暂停播放" : "🔁 循环播放"}</button>
+        <button className={`opt ${shuffled ? "sel" : ""}`} aria-pressed={shuffled} onClick={toggleShuffle}>🔀 打乱{shuffled ? "：开" : "：关"}</button>
+      </div>
+      <div className="flex justify-center gap-4 mb-3 text-sm">
+        <label>每词 <select value={times} onChange={e => setTimes(+e.target.value)}>{[1, 2, 3].map(n => <option key={n} value={n}>{n} 遍</option>)}</select></label>
+        <label>间隔 <select value={gap} onChange={e => setGap(+e.target.value)}>{[1, 2, 3, 5].map(n => <option key={n} value={n}>{n} 秒</option>)}</select></label>
+      </div>
       {!w ? <div className="text-center py-10"><p className="text-xl font-bold mb-3">这一组全部斩完了！</p><p className="text-gray-500">换一个单元继续。</p></div> : <>
         <div style={{ perspective: 1000 }}>
           <div key={w.id} className="grid" style={{ height: "min(32rem, 62vh)", minHeight: "21rem", gridTemplateRows: "100%", gridTemplateColumns: "100%", transformStyle: "preserve-3d", transition: "transform .5s", transform: flip ? "rotateY(180deg)" : "none" }}>
@@ -580,27 +666,7 @@ export default function App() {
       <main className="p-4">
         {toast && <div className="max-w-md mx-auto mb-3 p-3 rounded-xl bg-blue-50 text-blue-700 font-bold text-sm text-center">{toast}</div>}
 
-        {tab === 0 && (
-          <div className="max-w-md mx-auto space-y-6">
-            {LEVELS.map((ws, idx) => {
-              const unlocked = idx <= s.done;
-              const passed = idx < s.done;
-              return (
-                <div key={idx} className="flex flex-col items-center">
-                  <button
-                    disabled={!unlocked}
-                    onClick={() => start(idx)}
-                    className={`btn w-24 h-24 rounded-full flex flex-col items-center justify-center ${passed ? "y" : unlocked ? "g pulse" : "n opacity-70"}`}
-                  >
-                    {passed ? <Check size={28} /> : unlocked ? <span className="text-xl">{idx + 1}</span> : <Lock size={24} />}
-                    <span className="text-[11px]">{ws.length}词</span>
-                  </button>
-                  <p className="text-xs text-gray-500 mt-1">{idx < 6 ? RAW[Math.floor(idx / 2)][0] : `自动/导入第 ${idx - 5} 关`}</p>
-                </div>
-              );
-            })}
-          </div>
-        )}
+        {tab === 0 && <LearnPath done={s.done} onStart={start} />}
 
         {tab === 1 && <Cards s={s} mark={mark} />}
 
