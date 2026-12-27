@@ -1,9 +1,9 @@
 import fs from "fs";
 import path from "path";
 
-const apiKey = process.env.ANTHROPIC_API_KEY;
+const apiKey = process.env.GEMINI_API_KEY;
 if (!apiKey) {
-  console.error("缺少 ANTHROPIC_API_KEY");
+  console.error("缺少 GEMINI_API_KEY");
   process.exit(1);
 }
 
@@ -15,22 +15,25 @@ const prompt = `你是雅思词汇助教。请生成 5 个适合雅思 7 分以�
 只输出合法 JSON 数组，格式为：
 [{"word":"...","ipa":"...","meaning":"...","example":"..."}]`;
 
-const res = await fetch("https://api.anthropic.com/v1/messages", {
+const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+const res = await fetch(url, {
   method: "POST",
-  headers: {
-    "content-type": "application/json",
-    "x-api-key": apiKey,
-    "anthropic-version": "2023-06-01"
-  },
+  headers: { "content-type": "application/json" },
   body: JSON.stringify({
-    model: "claude-sonnet-4-20250514",
-    max_tokens: 1200,
-    messages: [{ role: "user", content: prompt }]
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: { responseMimeType: "application/json" }
   })
 });
 
+if (!res.ok) {
+  const errText = await res.text();
+  console.error("Gemini 请求失败：", res.status, errText);
+  process.exit(1);
+}
+
 const data = await res.json();
-const text = data.content?.[0]?.text || "[]";
+const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
 const clean = text.replace(/```json|```/g, "").trim();
 const newWords = JSON.parse(clean);
 
