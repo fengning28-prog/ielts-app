@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Map, Layers, BookX, BarChart3, Volume2, Turtle, Flame, Gem, Heart, Lock, Check, Star, Eye, X } from "lucide-react";
+import { Map, Layers, BookX, BarChart3, Library, Volume2, Turtle, Flame, Gem, Heart, Lock, Check, Star, Eye, X, Upload, Search } from "lucide-react";
 
 // id顺序即关卡顺序：单词|音标|词性|释义|同义词|例句|例句中文|听力句|干扰项
 const RAW = [
@@ -34,7 +34,7 @@ footprint|ˈfʊt.prɪnt|n.|（碳/生态）足迹|environmental impact,trace|Eat
 mitigate|ˈmɪt.ɪ.ɡeɪt|v.|减轻；缓解|alleviate,lessen|Urban green roofs help mitigate the heat island effect.|城市屋顶绿化有助于缓解热岛效应。|Early warnings mitigate flood damage in coastal towns.|加剧,掩盖,复制
 contamination|kənˌtæm.ɪˈneɪ.ʃən|n.|污染；沾染|pollution,adulteration|Improper sorting causes contamination in recycling batches.|分类不当会导致回收批次受到污染。|Groundwater contamination threatens nearby farmland.|净化,过滤,监测`],
 ];
-// 单词: [memory_tip, collocation, usage_note]
+
 const EXTRA = `deposit|de(下)+posit(放)：先“放下”的一笔钱|pay a deposit 支付押金|可退押金是 security deposit；down payment 指分期购物的首付，两者不能随意互换。
 lease|源自“松开、放手”：把房子放给别人用|sign a lease 签租约|lease 多指书面的定期租约；rent 常指租金或日常租用。
 utilities|util(使用)：日常要“用”的水电煤|utility bills 水电煤账单|单数 utility 在学术文章中常指“实用性”。
@@ -65,19 +65,20 @@ biodegradable|bio(生物)+degrade(分解)+able|biodegradable packaging 可降解
 footprint|foot(脚)+print(印)：留下的影响|a carbon footprint 碳足迹|常与 reduce 或 shrink 搭配。
 mitigate|miti(温和)：让情况变温和|mitigate the impact 减轻影响|易混 militate against(不利于)。
 contamination|con+tamin(接触)：脏东西接触混入|water contamination 水污染|强调混入有害物质；动词 contaminate。`;
+
 const NOTES = Object.fromEntries(EXTRA.split("\n").map(l => { const [w, memory_tip, collocation, usage_note] = l.split("|"); return [w, { memory_tip, collocation, usage_note }]; }));
 const BASE = RAW.flatMap(([, text], u) => text.split("\n").map((line, i) => {
   const [word, ipa, pos, meaning, syn, ex, cn, listen, dis] = line.split("|");
   return { id: `${u}-${i}`, u, word, ipa, pos, meaning, syn: syn.split(","), ex, cn, listen, dis: dis.split(","), ...NOTES[word] };
 }));
 const BASE_LEVELS = RAW.flatMap((_, u) => { const l = BASE.filter(w => w.u === u); return [l.slice(0, 5), l.slice(5)]; });
-let WORDS, byId, LEVELS, synced;
-function sync(custom) {
+
+let WORDS = [...BASE], byId = Object.fromEntries(BASE.map(w => [w.id, w])), LEVELS = [...BASE_LEVELS], synced;
+function sync(custom = []) {
   if (synced === custom) return;
   synced = custom;
   WORDS = [...BASE, ...custom];
   byId = Object.fromEntries(WORDS.map(w => [w.id, w]));
-  // 原有 6 关保持不变；导入词按批次追加在后面，每关最多 5 个
   LEVELS = [...BASE_LEVELS];
   [...new Set(custom.map(w => w.batch))].forEach(b => {
     const l = custom.filter(w => w.batch === b);
@@ -130,8 +131,7 @@ const str = v => typeof v === "string" || typeof v === "number" ? String(v).trim
 const list = v => (Array.isArray(v) ? v : str(v).split(/[;；|]/)).map(str).filter(Boolean);
 const UNIT_IDS = ["unit_housing", "unit_library", "unit_environment"];
 
-// 全部校验通过才导入，避免只导入一半
-function importWords(text, isCSV, custom) {
+function importWords(text, isCSV, custom, batchLabel = "auto") {
   text = text.replace(/^\uFEFF/, "").trim();
   if (!text) throw new Error("内容为空，请选择文件或粘贴 JSON");
   const rows = isCSV ? parseCSV(text) : parseJSON(text);
@@ -139,7 +139,7 @@ function importWords(text, isCSV, custom) {
   const bad = rows.flatMap((r, i) => r && typeof r.word === "string" && r.word.trim() && str(r.meaning) ? [] : [i + 1]);
   if (bad.length) throw new Error(`第 ${bad.slice(0, 8).join("、")} 条${bad.length > 8 ? "等" : ""}缺少必填字段 word 或 meaning，本次未导入任何单词`);
   const seen = new Set([...BASE, ...custom].map(w => norm(w.word)));
-  const batch = Date.now(), added = [];
+  const batch = batchLabel, added = [];
   rows.forEach(r => {
     const key = norm(r.word);
     if (seen.has(key)) return;
@@ -148,8 +148,8 @@ function importWords(text, isCSV, custom) {
     const u = [0, 1, 2].find(i => unit === UNIT_IDS[i] || unit === RAW[i][0]) ?? 3;
     added.push({
       id: `c-${key}`, u, batch, word: r.word.trim(), meaning: str(r.meaning),
-      ipa: str(r.ipa).replace(/^\/|\/$/g, ""), pos: str(r.pos), syn: list(r.synonyms),
-      ex: str(r.example), cn: str(r.example_cn), listen: str(r.listening_prompt), dis: list(r.distractors),
+      ipa: str(r.ipa).replace(/^\/|\/$/g, ""), pos: str(r.pos), syn: list(r.synonyms || r.syn),
+      ex: str(r.example || r.ex), cn: str(r.example_cn || r.cn), listen: str(r.listening_prompt || r.listen), dis: list(r.distractors || r.dis),
       memory_tip: str(r.memory_tip), collocation: str(r.collocation), usage_note: str(r.usage_note),
     });
   });
@@ -168,7 +168,6 @@ function speak(text, rate = 1) {
   speechSynthesis.speak(s);
 }
 
-// Artifacts 预览用 window.storage；独立部署时用 localStorage
 const KEY = "ielts-quest-v1";
 const store = {
   async load() {
@@ -285,9 +284,9 @@ function Quiz({ init, practice, hearts, onRight, onWrong, onExit, onFinish }) {
 }
 
 function Cards({ s, mark }) {
-  const [unit, setUnit] = useState(0);
+  const [unit, setUnit] = useState(-1);
   const build = u => WORDS.filter(w => (u < 0 || w.u === u) && s.words[w.id] !== "known").map(w => w.id);
-  const [queue, setQueue] = useState(() => build(0)), [flip, setFlip] = useState(false), [show, setShow] = useState(false);
+  const [queue, setQueue] = useState(() => build(-1)), [flip, setFlip] = useState(false), [show, setShow] = useState(false);
   const list = WORDS.filter(w => unit < 0 || w.u === unit);
   const known = list.filter(w => s.words[w.id] === "known").length;
   const w = byId[queue[0]];
@@ -302,8 +301,8 @@ function Cards({ s, mark }) {
   const face = on => ({ pointerEvents: on ? "auto" : "none", visibility: on ? "visible" : "hidden", transition: "visibility .25s" });
   return (
     <div className="max-w-md mx-auto">
-      <div className="flex flex-wrap gap-2 mb-3">{[["租房", 0], ["图书馆", 1], ["环保", 2], ["自定义导入", 3], ["全部", -1]].filter(([, u]) => u !== 3 || WORDS.some(w => w.u === 3)).map(([t, u]) => { return <button key={t} className={`opt ${unit === u ? "sel" : ""}`} onClick={() => choose(u)}>{t}</button>; })}</div>
-      <Bar v={(known / list.length) * 100} /><p className="text-sm text-gray-500 my-2">已掌握 {known}/{list.length}</p>
+      <div className="flex flex-wrap gap-2 mb-3">{[["全部", -1], ["租房", 0], ["图书馆", 1], ["环保", 2], ["自动/导入", 3]].filter(([, u]) => u !== 3 || WORDS.some(w => w.u === 3)).map(([t, u]) => <button key={t} className={`opt ${unit === u ? "sel" : ""}`} onClick={() => choose(u)}>{t}</button>)}</div>
+      <Bar v={list.length ? (known / list.length) * 100 : 0} /><p className="text-sm text-gray-500 my-2">已掌握 {known}/{list.length}</p>
       {!w ? <div className="text-center py-10"><p className="text-xl font-bold mb-3">这一组全部斩完了！</p><p className="text-gray-500">换一个单元继续。</p></div> : <>
         <div style={{ perspective: 1000 }}>
           <div key={w.id} className="grid" style={{ height: "min(32rem, 62vh)", minHeight: "21rem", gridTemplateRows: "100%", gridTemplateColumns: "100%", transformStyle: "preserve-3d", transition: "transform .5s", transform: flip ? "rotateY(180deg)" : "none" }}>
@@ -343,6 +342,114 @@ function Cards({ s, mark }) {
   );
 }
 
+function Lexicon({ s, toggleKnown }) {
+  const [q, setQ] = useState("");
+  const [status, setStatus] = useState("all"); // all | known | unknown
+  const [unit, setUnit] = useState(-1);
+  const [expanded, setExpanded] = useState(null);
+
+  const knownCount = WORDS.filter(w => s.words[w.id] === "known").length;
+  const filtered = WORDS.filter(w => {
+    const isKnown = s.words[w.id] === "known";
+    if (status === "known" && !isKnown) return false;
+    if (status === "unknown" && isKnown) return false;
+    if (unit >= 0 && w.u !== unit) return false;
+    if (q.trim()) {
+      const k = q.trim().toLowerCase();
+      return w.word.toLowerCase().includes(k) || w.meaning.toLowerCase().includes(k) || w.syn.some(x => x.toLowerCase().includes(k));
+    }
+    return true;
+  });
+
+  const unitLabel = u => ["租房", "图书馆", "环保", "自动/导入"][u] ?? "词库";
+
+  return (
+    <div className="max-w-2xl mx-auto space-y-3">
+      <div className="opt flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p className="font-extrabold text-base">全部词库（共 {WORDS.length} 词）</p>
+          <p className="text-xs text-gray-500">已掌握 {knownCount} · 未掌握 {WORDS.length - knownCount}</p>
+        </div>
+        <div className="w-32"><Bar v={WORDS.length ? (knownCount / WORDS.length) * 100 : 0} /></div>
+      </div>
+
+      <div className="relative">
+        <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <input
+          className="opt w-full pl-10 font-normal text-sm"
+          placeholder="搜索单词、中文释义或同义词…"
+          value={q}
+          onChange={e => setQ(e.target.value)}
+        />
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {[["all", "全部"], ["unknown", "未掌握"], ["known", "已掌握"]].map(([k, t]) => (
+          <button key={k} className={`opt text-sm py-2 ${status === k ? "sel" : ""}`} onClick={() => setStatus(k)}>{t}</button>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {[["全部单元", -1], ["租房", 0], ["图书馆", 1], ["环保", 2], ["自动/导入", 3]]
+          .filter(([, u]) => u !== 3 || WORDS.some(w => w.u === 3))
+          .map(([t, u]) => <button key={t} className={`opt text-xs py-1.5 px-3 ${unit === u ? "sel" : ""}`} onClick={() => setUnit(u)}>{t}</button>)}
+      </div>
+
+      <p className="text-xs text-gray-500">显示 {filtered.length} 个词（点单词可听发音，点“详情”看例句）</p>
+
+      <div className="space-y-2">
+        {filtered.map(w => {
+          const isKnown = s.words[w.id] === "known";
+          const isFuzzy = s.words[w.id] === "fuzzy";
+          const open = expanded === w.id;
+          return (
+            <div key={w.id} className="opt text-left">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button className="font-extrabold text-lg text-gray-900" onClick={() => speak(w.word)}>{w.word}</button>
+                    {w.ipa && <span className="text-xs text-gray-400">/{w.ipa}/</span>}
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">{unitLabel(w.u)}</span>
+                    <span
+                      className="text-xs px-2 py-0.5 rounded-full font-extrabold"
+                      style={{
+                        background: isKnown ? "#d7ffb8" : isFuzzy ? "#fff6d1" : "#f3f4f6",
+                        color: isKnown ? "#2e7d00" : isFuzzy ? "#9a6700" : "#4b5563"
+                      }}
+                    >
+                      {isKnown ? "已掌握" : isFuzzy ? "模糊" : "未掌握"}
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-700 mt-1">{w.pos ? `${w.pos} ` : ""}{w.meaning}</p>
+                </div>
+                <div className="flex flex-col gap-1.5 shrink-0">
+                  <button
+                    className={`btn text-xs py-1.5 px-3 ${isKnown ? "n" : "g"}`}
+                    onClick={() => toggleKnown(w)}
+                  >
+                    {isKnown ? "标为未掌握" : "标为已掌握"}
+                  </button>
+                  <button className="text-xs text-blue-500 font-bold" onClick={() => setExpanded(open ? null : w.id)}>
+                    {open ? "收起" : "详情"}
+                  </button>
+                </div>
+              </div>
+              {open && (
+                <div className="mt-3 pt-3 border-t border-gray-200 text-sm space-y-1.5">
+                  {w.syn.length > 0 && <p className="text-blue-600">同义替换：{w.syn.join(" / ")}</p>}
+                  {w.ex && <button className="block text-left" onClick={() => speak(w.ex)}>🔊 {w.ex}<br /><span className="text-gray-500">{w.cn}</span></button>}
+                  {w.memory_tip && <p className="text-xs text-amber-800 bg-amber-50 p-2 rounded-lg">💡 {w.memory_tip}</p>}
+                </div>
+              )}
+            </div>
+          );
+        })}
+        {!filtered.length && <p className="text-center text-gray-400 py-8">没有匹配的单词</p>}
+      </div>
+    </div>
+  );
+}
+
 function ImportPanel({ custom, onDone, onClose }) {
   const [text, setText] = useState(""), [file, setFile] = useState(null), [error, setError] = useState("");
   const pick = async e => {
@@ -361,7 +468,7 @@ function ImportPanel({ custom, onDone, onClose }) {
     } catch (err) { setError(err.message); }
   };
   const run = () => {
-    try { onDone(importWords(file ? file.content : text, !!file && /\.csv$/i.test(file.name), custom)); }
+    try { onDone(importWords(file ? file.content : text, !!file && /\.csv$/i.test(file.name), custom, `manual-${Date.now()}`)); }
     catch (err) { setError(err.message); }
   };
   return (
@@ -383,7 +490,30 @@ export default function App() {
   const [s, setS] = useState(null), [tab, setTab] = useState(0), [quiz, setQuiz] = useState(null);
   const [toast, setToast] = useState(""), [party, setParty] = useState(false), [filter, setFilter] = useState("all"), [sure, setSure] = useState(false);
   const canSave = useRef(true);
-  useEffect(() => { store.load().then(v => setS({ ...INIT, ...v })).catch(() => { canSave.current = false; setS(INIT); setToast("读取存档失败，本次进度不会保存"); }); }, []);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const saved = await store.load();
+        const baseState = { ...INIT, ...saved };
+        const res = await fetch(`/data/vocabulary.json?t=${Date.now()}`);
+        if (res.ok) {
+          const remote = await res.json();
+          const remoteWords = Array.isArray(remote?.words) ? remote.words : [];
+          if (remoteWords.length) {
+            const { added } = importWords(JSON.stringify(remoteWords), false, baseState.custom || [], remote.updatedAt || "remote");
+            if (added.length) baseState.custom = [...(baseState.custom || []), ...added];
+          }
+        }
+        setS(baseState);
+      } catch {
+        canSave.current = false;
+        setS(INIT);
+        setToast("读取存档失败，本次进度不会保存");
+      }
+    })();
+  }, []);
+
   useEffect(() => { if (s && canSave.current) store.save(s); }, [s]);
   if (!s) return <p className="p-8 text-center">加载中…</p>;
 
@@ -411,7 +541,7 @@ export default function App() {
   };
   const start = level => {
     if (!s.hearts) return setToast("红心不足：去商店补满，或重练错题恢复");
-    const ws = mix(LEVELS[level]);
+    const ws = mix(LEVELS[level] || BASE_LEVELS[0]);
     const qs = ws.map((w, i) => makeQ(["listen", "cloze", "spell"][i % 3], w));
     const pairs = ws.filter((w, i) => w.syn.length && ws.findIndex(x => x.syn[0] === w.syn[0]) === i).slice(0, 4);
     if (pairs.length > 1) qs.push({ type: "match", title: "同义替换配对", pairs });
@@ -420,91 +550,128 @@ export default function App() {
   if (quiz) return <><style>{CSS}</style><Quiz init={quiz.qs} practice={quiz.practice} hearts={s.hearts} onRight={onRight} onWrong={onWrong} onExit={() => setQuiz(null)} onFinish={finish} /></>;
 
   const mark = (w, r) => setS(p => ({ ...p, words: { ...p.words, [w.id]: r }, mist: r === "again" ? addMist(p, "card", w, "不认识", w.meaning) : p.mist }));
+  const toggleKnown = w => setS(p => ({
+    ...p,
+    words: { ...p.words, [w.id]: p.words[w.id] === "known" ? "again" : "known" }
+  }));
+
   const groups = { all: ["全部"], listen: ["听力", "listen", "spell"], syn: ["词汇同义替换", "syn", "card"], cloze: ["语境填空", "cloze"] };
   const mistakes = Object.entries(s.mist).filter(([, m]) => filter === "all" || groups[filter].includes(m.type));
   const total = Object.keys(s.mist).length + s.beaten;
   const buy = (cost, patch, msg) => { if (s.gems < cost) return setToast("宝石不够，先去闯关吧"); setS({ ...s, ...patch, gems: s.gems - cost }); setToast(msg); };
-  const tabs = [[Map, "闯关"], [Layers, "单词卡"], [BookX, "错题本"], [BarChart3, "我的"]];
+  const tabs = [[Map, "闯关"], [Layers, "单词卡"], [Library, "词库"], [BookX, "错题本"], [BarChart3, "我的"]];
 
   return (
     <div className="min-h-screen bg-white text-gray-700 md:pl-44 pb-24">
       <style>{CSS}</style>
       {party && Array.from({ length: 30 }, (_, i) => <span key={i} className="conf z-50" style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 8) / 10}s` }}>{["🎉", "⭐", "💎"][i % 3]}</span>)}
       <nav className="fixed bottom-0 left-0 right-0 md:right-auto md:top-0 md:w-44 bg-white border-t-2 md:border-r-2 border-gray-200 flex md:flex-col gap-1 p-2 z-20">
-        {tabs.map(([Icon, t], i) => <button key={t} onClick={() => { setTab(i); setToast(""); }} className={`opt flex-1 md:flex-none flex flex-col md:flex-row items-center gap-1 text-sm ${tab === i ? "sel" : ""}`}><Icon size={20} />{t}</button>)}
+        {tabs.map(([Icon, t], i) => <button key={t} onClick={() => { setTab(i); setToast(""); }} className={`opt flex-1 md:flex-none flex flex-col md:flex-row items-center gap-1 text-xs md:text-sm ${tab === i ? "sel" : ""}`}><Icon size={20} />{t}</button>)}
       </nav>
       <header className="sticky top-0 bg-white border-b-2 border-gray-200 p-3 z-10">
         <div className="flex justify-around font-extrabold mb-2">
           <span className="flex gap-1 text-orange-500"><Flame />{streak}</span>
           <span className="flex gap-1 text-blue-500"><Gem />{s.gems}</span>
-          <span className="flex gap-1 text-red-500"><Heart fill="currentColor" />{s.hearts}/5</span>
-          <span className="text-yellow-500">今日 {today}/{s.goal} XP{today >= s.goal && " 🏆"}</span>
+          <span className="flex gap-1 text-red-500"><Heart fill="currentColor" />{s.hearts}</span>
+          <span className="flex gap-1 text-green-600"><Star fill="currentColor" />{s.xp} XP</span>
         </div>
-        <Bar v={(today / s.goal) * 100} />
+        <div className="max-w-md mx-auto"><Bar v={(today / s.goal) * 100} /></div>
       </header>
-      <main className="p-4 max-w-2xl mx-auto">
-        {toast && <p role="status" className="mb-3 rounded-2xl bg-yellow-100 p-3 text-center font-bold">{toast}</p>}
+      <main className="p-4">
+        {toast && <div className="max-w-md mx-auto mb-3 p-3 rounded-xl bg-blue-50 text-blue-700 font-bold text-sm text-center">{toast}</div>}
 
-        {tab === 0 && RAW.map(([title], u) => (
-          <section key={title} className="mb-8">
-            <h2 className={`btn ${["g", "b", "y"][u]} text-xl mb-6`}>{title}</h2>
-            {[0, 1].map(j => { const i = u * 2 + j, done = i < s.done, cur = i === s.done; return (
-              <div key={i} className="flex flex-col items-center mb-6" style={{ transform: `translateX(${[-60, 40, 70, -10, -70, 20][i]}px)` }}>
-                {cur && <span className="opt text-sm mb-3 animate-bounce">开始</span>}
-                <button disabled={i > s.done} aria-label={`第${i + 1}关`} onClick={() => start(i)} className={`btn w-20 h-20 flex items-center justify-center ${done ? "y" : cur ? "g pulse" : "n"}`} style={{ borderRadius: "50%" }}>{done ? <Check /> : cur ? <Star fill="currentColor" /> : <Lock />}</button>
-                <span className="text-sm mt-2">第 {i + 1} 关</span>
-              </div>); })}
-          </section>
-        ))}
-
-        {tab === 0 && LEVELS.length > 6 && (
-          <section className="mb-8 text-center">
-            <h2 className="btn y text-xl mb-6">导入词汇关卡</h2>
-            {LEVELS.slice(6).map((l, k) => { const i = k + 6, done = i < s.done, cur = i === s.done; return (
-              <div key={i} className="flex flex-col items-center mb-6" style={{ transform: `translateX(${[-60, 40, 70, -10, -70, 20][k % 6]}px)` }}>
-                {cur && <span className="opt text-sm mb-3 animate-bounce">开始</span>}
-                <button disabled={i > s.done} aria-label={`第${i + 1}关`} onClick={() => start(i)} className={`btn w-20 h-20 flex items-center justify-center ${done ? "y" : cur ? "g pulse" : "n"}`} style={{ borderRadius: "50%" }}>{done ? <Check /> : cur ? <Star fill="currentColor" /> : <Lock />}</button>
-                <span className="text-sm mt-2">第 {i + 1} 关</span>
-              </div>); })}
-          </section>
+        {tab === 0 && (
+          <div className="max-w-md mx-auto space-y-6">
+            {LEVELS.map((ws, idx) => {
+              const unlocked = idx <= s.done;
+              const passed = idx < s.done;
+              return (
+                <div key={idx} className="flex flex-col items-center">
+                  <button
+                    disabled={!unlocked}
+                    onClick={() => start(idx)}
+                    className={`btn w-24 h-24 rounded-full flex flex-col items-center justify-center ${passed ? "y" : unlocked ? "g pulse" : "n opacity-70"}`}
+                  >
+                    {passed ? <Check size={28} /> : unlocked ? <span className="text-xl">{idx + 1}</span> : <Lock size={24} />}
+                    <span className="text-[11px]">{ws.length}词</span>
+                  </button>
+                  <p className="text-xs text-gray-500 mt-1">{idx < 6 ? RAW[Math.floor(idx / 2)][0] : `自动/导入第 ${idx - 5} 关`}</p>
+                </div>
+              );
+            })}
+          </div>
         )}
 
         {tab === 1 && <Cards s={s} mark={mark} />}
 
-        {tab === 2 && <>
-          <div className="flex flex-wrap gap-2 mb-4">{Object.entries(groups).map(([k, [t]]) => <button key={k} className={`opt ${filter === k ? "sel" : ""}`} onClick={() => setFilter(k)}>{t}</button>)}</div>
-          {!mistakes.length ? <p className="text-center py-10 text-gray-500">这里还没有错题。答错的题和“不认识”的单词会收进来。</p> :
-            <button className="btn g w-full mb-4" onClick={() => setQuiz({ practice: true, qs: mix(mistakes).map(([, m]) => makeQ(m.type, byId[m.id])) })}>重练错题（{mistakes.length}）</button>}
-          {mistakes.map(([k, m]) => { const w = byId[m.id], q = m.type; return (
-            <article key={k} className="opt mb-3 font-normal">
-              <p className="font-bold">{q === "cloze" ? w.ex.replace(blankRe(w), "_____") : q === "listen" ? w.listen || w.word : q === "spell" ? `听写：${w.meaning}` : `词汇：${w.word}`}</p>
-              <p className="text-red-500">你的答案：{m.wrong}</p>
-              <p className="text-green-600">正确答案：{m.answer}</p>
-              <p className="text-sm my-2">解析：{w.word} {w.ipa && `/${w.ipa}/`} {w.pos} {w.meaning}{w.syn.length > 0 && `，同义替换 ${w.syn.join("、")}`}。{w.ex}{w.cn && `（${w.cn}）`}</p>
-              <div className="flex gap-2">
-                <button className="btn b" aria-label="播放" onClick={() => speak(q === "listen" ? w.listen || w.word : w.word)}><Volume2 /></button>
-                <button className="btn g" onClick={() => setS(p => { const mist = { ...p.mist }; delete mist[k]; return { ...p, mist, beaten: p.beaten + 1 }; })}>标记已攻克</button>
-              </div>
-            </article>); })}
-        </>}
+        {tab === 2 && <Lexicon s={s} toggleKnown={toggleKnown} />}
 
-        {tab === 3 && <>
-          <div className="grid grid-cols-2 gap-3 mb-5">{[["累计 XP", s.xp], ["连续打卡", `${streak} 天`], ["已掌握词汇", Object.values(s.words).filter(v => v === "known").length], ["错题攻克率", total ? `${Math.round((s.beaten / total) * 100)}%` : "暂无"]].map(([t, v]) => <div key={t} className="opt text-center"><p className="text-2xl font-extrabold">{v}</p><p className="text-sm text-gray-500">{t}</p></div>)}</div>
-          <h2 className="font-extrabold mb-2">每日目标</h2>
-          <div className="grid grid-cols-3 gap-2 mb-5">{[["轻松", 20], ["常规", 50], ["狂人", 100]].map(([t, g]) => <button key={g} className={`opt ${s.goal === g ? "sel" : ""}`} onClick={() => setS({ ...s, goal: g })}>{t} {g}</button>)}</div>
-          <h2 className="font-extrabold mb-2">宝石商店</h2>
-          <button className="btn r w-full mb-3" disabled={s.hearts >= 5} style={{ opacity: s.hearts >= 5 ? 0.5 : 1 }} onClick={() => buy(50, { hearts: 5 }, "红心已补满")}>补满红心 · 50 宝石</button>
-          <button className="btn b w-full mb-6" onClick={() => buy(80, { freeze: s.freeze + 1 }, "已获得连胜冻结卡")}>连胜冻结卡 · 80 宝石（持有 {s.freeze}）</button>
-          <button className="btn g w-full mb-3" onClick={() => { setToast(""); setImporting(true); }}>导入词库</button>
-          {!sure ? <button className="opt w-full" onClick={() => setSure(true)}>重置演示数据</button> :
-            <div className="grid grid-cols-2 gap-2"><button className="btn r" onClick={() => { setS(INIT); setSure(false); setToast("数据已重置"); }}>确认清空</button><button className="opt" onClick={() => setSure(false)}>取消</button></div>}
-        </>}
+        {tab === 3 && (
+          <div className="max-w-md mx-auto space-y-3">
+            <div className="flex flex-wrap gap-2">
+              {Object.entries(groups).map(([k, [label]]) => <button key={k} className={`opt text-sm ${filter === k ? "sel" : ""}`} onClick={() => setFilter(k)}>{label}</button>)}
+            </div>
+            {mistakes.length > 0 && (
+              <button className="btn b w-full" onClick={() => {
+                const qs = mistakes.slice(0, 10).map(([, m]) => makeQ(m.type, byId[m.id] || WORDS[0]));
+                setQuiz({ level: -1, practice: true, qs });
+              }}>重练错题（回血 +1）</button>
+            )}
+            {mistakes.map(([k, m]) => {
+              const w = byId[m.id];
+              return (
+                <div key={k} className="opt text-left">
+                  <p className="font-extrabold">{w?.word || m.id} <span className="text-xs text-gray-400">({m.type})</span></p>
+                  <p className="text-sm text-red-500">你的作答：{m.wrong}</p>
+                  <p className="text-sm text-green-700">正确答案：{m.answer}</p>
+                </div>
+              );
+            })}
+            {!mistakes.length && <p className="text-center text-gray-400 py-8">当前分类没有错题！</p>}
+          </div>
+        )}
+
+        {tab === 4 && (
+          <div className="max-w-md mx-auto space-y-4">
+            <div className="opt space-y-1">
+              <p className="font-extrabold text-lg">学习统计</p>
+              <p className="text-sm">总词库：{WORDS.length} 词（已掌握 {WORDS.filter(w => s.words[w.id] === "known").length}）</p>
+              <p className="text-sm">累计 XP：{s.xp} · 今日 XP：{today}/{s.goal}</p>
+              <p className="text-sm">错题处理：{s.beaten}/{total || 0}</p>
+            </div>
+            <div className="opt space-y-2">
+              <p className="font-extrabold">商店</p>
+              <button className="btn r w-full" onClick={() => buy(20, { hearts: 5 }, "红心已补满")}>补满红心（20 宝石）</button>
+              <button className="btn b w-full" onClick={() => buy(30, { freeze: s.freeze + 1 }, "已购买连胜保护")}>连胜保护 ×1（现有 {s.freeze}，30 宝石）</button>
+            </div>
+            <div className="opt space-y-2">
+              <p className="font-extrabold">词库管理</p>
+              <button className="btn g w-full flex items-center justify-center gap-2" onClick={() => setImporting(true)}><Upload size={18} />手动导入 JSON / CSV</button>
+            </div>
+            <div className="opt space-y-2">
+              {!sure ? (
+                <button className="btn n w-full" onClick={() => setSure(true)}>清空本地进度</button>
+              ) : (
+                <div className="flex gap-2">
+                  <button className="btn r flex-1" onClick={() => { localStorage.removeItem(KEY); setS(INIT); setSure(false); setToast("已重置本地进度"); }}>确认清空</button>
+                  <button className="opt flex-1" onClick={() => setSure(false)}>取消</button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </main>
-      {importing && <ImportPanel custom={s.custom} onClose={() => setImporting(false)} onDone={({ added, skipped }) => {
-        if (added.length) setS(p => ({ ...p, custom: [...p.custom, ...added] }));
-        setImporting(false);
-        setToast(`成功新增 ${added.length} 个单词，跳过 ${skipped} 个重复单词`);
-      }} />}
+      {importing && (
+        <ImportPanel
+          custom={s.custom}
+          onClose={() => setImporting(false)}
+          onDone={({ added, skipped }) => {
+            setS(p => ({ ...p, custom: [...(p.custom || []), ...added] }));
+            setImporting(false);
+            setToast(`导入完成：新增 ${added.length} 词，跳过重复 ${skipped} 词`);
+          }}
+        />
+      )}
     </div>
   );
 }
