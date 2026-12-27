@@ -22,7 +22,7 @@ jobs:
 
       - name: Generate new words
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/update-vocab.mjs
 
       - name: Commit and push
