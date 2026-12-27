@@ -15,7 +15,7 @@ const prompt = `你是雅思词汇助教。请生成 5 个适合雅思 7 分以�
 只输出合法 JSON 数组，格式为：
 [{"word":"...","ipa":"...","meaning":"...","example":"..."}]`;
 
-const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
 
 const res = await fetch(url, {
   method: "POST",
