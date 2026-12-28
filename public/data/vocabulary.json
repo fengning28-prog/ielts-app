@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "words": [
     {
       "word": "ubiquitous",
@@ -45,9 +45,10 @@
     },
     {
       "word": "arbitrary",
-      "ipa": "/ˈɑːbɪtrəri/",
+      "ipa": "/ˈɑːrbɪtreri/",
+      "v": "adj.",
       "meaning": "任意的，武断的",
-      "example": "The decision to cancel the project seemed completely arbitrary."
+      "example": "The committee's decision seemed completely arbitrary and lacked any logical justification."
     },
     {
       "word": "bolster",
@@ -118,8 +119,9 @@
     {
       "word": "pragmatic",
       "ipa": "/præɡˈmætɪk/",
-      "meaning": "务实的，实用主义的",
-      "example": "We need a pragmatic approach to solve this financial crisis."
+      "v": "adj.",
+      "meaning": "务实的，注重实效的",
+      "example": "We need a pragmatic approach to solve the housing crisis rather than relying on idealistic theories."
     },
     {
       "word": "rebuttal",
@@ -156,6 +158,132 @@
       "ipa": "/ˈvaɪəbl/",
       "meaning": "切实可行的",
       "example": "We must find a viable alternative to fossil fuels before they run out."
+    },
+    {
+      "word": "ameliorate",
+      "ipa": "/əˈmiːliəreɪt/",
+      "v": "v.",
+      "meaning": "改善，改进（尤指不良状况）",
+      "example": "Innovative agricultural technologies have significantly ameliorated food security in the region."
+    },
+    {
+      "word": "benevolent",
+      "ipa": "/bəˈnevələnt/",
+      "v": "adj.",
+      "meaning": "仁慈的，慈善的",
+      "example": "The museum was established thanks to a generous donation from a benevolent philanthropist."
+    },
+    {
+      "word": "candid",
+      "ipa": "/ˈkændɪd/",
+      "v": "adj.",
+      "meaning": "坦诚的，直言不讳的",
+      "example": "In the interview, the CEO gave a candid assessment of the company's financial struggles."
+    },
+    {
+      "word": "deteriorate",
+      "ipa": "/dɪˈtɪriəreɪt/",
+      "v": "v.",
+      "meaning": "恶化，变坏",
+      "example": "Relations between the two neighboring countries have deteriorated sharply over the border dispute."
+    },
+    {
+      "word": "eloquent",
+      "ipa": "/ˈeləkwənt/",
+      "v": "adj.",
+      "meaning": "雄辩的，有说服力的",
+      "example": "She delivered an eloquent speech that moved the audience to a standing ovation."
+    },
+    {
+      "word": "feasible",
+      "ipa": "/ˈfiːzəbl/",
+      "v": "adj.",
+      "meaning": "可行的，行得通的",
+      "example": "Building a high-speed railway through the mountainous terrain is technically feasible."
+    },
+    {
+      "word": "gargantuan",
+      "ipa": "/ɡɑːrˈɡæntʃuən/",
+      "v": "adj.",
+      "meaning": "巨大的，庞大的",
+      "example": "Transitioning to renewable energy sources is a gargantuan task for industrialized nations."
+    },
+    {
+      "word": "hypothesis",
+      "ipa": "/haɪˈpɑːθəsɪs/",
+      "v": "n.",
+      "meaning": "假设，假说",
+      "example": "The researchers designed an experiment to test their hypothesis regarding climate change."
+    },
+    {
+      "word": "inevitable",
+      "ipa": "/ɪnˈevɪtəbl/",
+      "v": "adj.",
+      "meaning": "不可避免的，必然的",
+      "example": "With the rapid advancement of artificial intelligence, automation is virtually inevitable."
+    },
+    {
+      "word": "juxtapose",
+      "ipa": "/ˈdʒʌkstəpoʊz/",
+      "v": "v.",
+      "meaning": "把……并列，对比",
+      "example": "The exhibition juxtaposes classical paintings with modern digital art to highlight cultural evolution."
+    },
+    {
+      "word": "labyrinth",
+      "ipa": "/ˈlæbərɪnθ/",
+      "v": "n.",
+      "meaning": "迷宫，错综复杂的局面",
+      "example": "Navigating the labyrinth of tax regulations requires professional legal assistance."
+    },
+    {
+      "word": "notorious",
+      "ipa": "/noʊˈtɔːriəs/",
+      "v": "adj.",
+      "meaning": "臭名昭著的，声讯狼藉的",
+      "example": "The city is notorious for its heavy traffic congestion during peak commuting hours."
+    },
+    {
+      "word": "obsolete",
+      "ipa": "/ˈɑːbsəliːt/",
+      "v": "adj.",
+      "meaning": "废弃的，过时的",
+      "example": "Traditional print media has become largely obsolete in the age of smartphones and social media."
+    },
+    {
+      "word": "quaint",
+      "ipa": "/kweɪnt/",
+      "v": "adj.",
+      "meaning": "古朴的，别致的",
+      "example": "Tourists love visiting the quaint little village with its cobblestone streets and thatched cottages."
+    },
+    {
+      "word": "redundant",
+      "ipa": "/rɪˈdʌndənt/",
+      "v": "adj.",
+      "meaning": "多余的，冗余的，被裁员的",
+      "example": "Many factory workers were made redundant as automation replaced manual assembly lines."
+    },
+    {
+      "word": "superficial",
+      "ipa": "/ˌsuːpərˈfɪʃl/",
+      "v": "adj.",
+      "meaning": "表面的，肤浅的",
+      "example": "A superficial analysis of the data can lead to misleading conclusions."
+    },
+    {
+      "word": "tangible",
+      "ipa": "/ˈtændʒəbl/",
+      "v": "adj.",
+      "meaning": "有形的，切实的",
+      "example": "The marketing campaign produced tangible results, boosting quarterly sales by twenty percent."
+    },
+    {
+      "word": "zealous",
+      "ipa": "/ˈzeləs/",
+      "v": "adj.",
+      "meaning": "热情的，狂热的",
+      "example": "The zealous environmental activists protested outside the corporate headquarters all night."
     }
   ]
 }
