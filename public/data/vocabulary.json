@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "words": [
     {
       "word": "ubiquitous",
@@ -284,6 +284,126 @@
       "v": "adj.",
       "meaning": "热情的，狂热的",
       "example": "The zealous environmental activists protested outside the corporate headquarters all night."
+    },
+    {
+      "word": "articulate",
+      "ipa": "/ɑːˈtɪkjʊleɪt/",
+      "meaning": "善于表达的，明确阐述",
+      "example": "She was remarkably articulate during the panel discussion, defending her thesis with precision."
+    },
+    {
+      "word": "autonomous",
+      "ipa": "/ɔːˈtɒnəməs/",
+      "meaning": "自主的，自治的",
+      "example": "The region gained autonomous status after years of political negotiation."
+    },
+    {
+      "word": "breach",
+      "ipa": "/briːtʃ/",
+      "meaning": "违反，破坏，缺口",
+      "example": "The company faced severe penalties following a massive data breach."
+    },
+    {
+      "word": "chronicle",
+      "ipa": "/ˈkrɒnɪkl/",
+      "meaning": "记录，编年史",
+      "example": "His latest novel chronicles the rise and fall of a fictional empire."
+    },
+    {
+      "word": "discrepancy",
+      "ipa": "/dɪsˈkrepəsi/",
+      "meaning": "不符，矛盾，差异",
+      "example": "Auditors discovered a significant discrepancy between the two financial reports."
+    },
+    {
+      "word": "eradicate",
+      "ipa": "/ɪˈrædɪkeɪt/",
+      "meaning": "根除，消灭",
+      "example": "Global health organizations are working tirelessly to eradicate polio."
+    },
+    {
+      "word": "formidable",
+      "ipa": "/ˈfɔːmɪdəbl/",
+      "meaning": "可怕的，难对付的，强大的",
+      "example": "Entering the international market proved to be a formidable challenge for the startup."
+    },
+    {
+      "word": "gratifying",
+      "ipa": "/ˈɡrætɪfaɪɪŋ/",
+      "meaning": "令人满足的，令人高兴的",
+      "example": "It is deeply gratifying to see months of hard work finally pay off."
+    },
+    {
+      "word": "hierarchy",
+      "ipa": "/ˈhaɪərɑːki/",
+      "meaning": "等级制度，层级",
+      "example": "Corporate hierarchy often stifles creativity and slows down decision-making."
+    },
+    {
+      "word": "implication",
+      "ipa": "/ˌɪmplɪˈkeɪʃn/",
+      "meaning": "可能的影响，含意",
+      "example": "The policy change has profound implications for public education funding."
+    },
+    {
+      "word": "jeopardize",
+      "ipa": "/ˈdʒepədaɪz/",
+      "meaning": "危及，危害",
+      "example": "Skipping crucial safety checks could jeopardize the entire aerospace project."
+    },
+    {
+      "word": "malady",
+      "ipa": "/ˈmælədi/",
+      "meaning": "疾病，弊病",
+      "example": "Economic inequality is a persistent malady in many modern societies."
+    },
+    {
+      "word": "negligible",
+      "ipa": "/ˈneɡlɪdʒəbl/",
+      "meaning": "微不足道的，忽略不计的",
+      "example": "The difference in test scores between the two groups was statistically negligible."
+    },
+    {
+      "word": "ostracize",
+      "ipa": "/ˈɒstrəsaɪz/",
+      "meaning": "排斥，放逐",
+      "example": "Whistleblowers are sometimes unfairly ostracized by their colleagues."
+    },
+    {
+      "word": "prevalent",
+      "ipa": "/ˈprevələnt/",
+      "meaning": "普遍的，流行的",
+      "example": "Stress-related illnesses are increasingly prevalent among urban professionals."
+    },
+    {
+      "word": "rejuvenate",
+      "ipa": "/rɪˈdʒuːvəneɪt/",
+      "meaning": "使恢复活力，使年轻",
+      "example": "The city council launched an initiative to rejuvenate the downtown shopping district."
+    },
+    {
+      "word": "scrutiny",
+      "ipa": "/ˈskruːtəni/",
+      "meaning": "详细审查，监视",
+      "example": "Government spending is subject to intense public scrutiny."
+    },
+    {
+      "word": "threshold",
+      "ipa": "/ˈθreʃhəʊld/",
+      "meaning": "门槛，界限，起点",
+      "example": "We are on the threshold of a major breakthrough in artificial intelligence."
+    },
+    {
+      "word": "unprecedented",
+      "ipa": "/ʌnˈpresɪdentɪd/",
+      "meaning": "史无前例的，空前的",
+      "example": "The region experienced an unprecedented heatwave this summer."
+    },
+    {
+      "word": "vulnerable",
+      "ipa": "/ˈvʌlnərəbl/",
+      "meaning": "易受伤害的，脆弱的",
+      "example": "Elderly populations are particularly vulnerable to extreme weather conditions."
     }
   ]
 }
