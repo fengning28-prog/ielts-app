@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-31",
   "words": [
     {
       "word": "ubiquitous",
@@ -59,8 +59,8 @@
     {
       "word": "comprehensive",
       "ipa": "/ˌkɒmprɪˈhensɪv/",
-      "meaning": "全面的，综合的",
-      "example": "A comprehensive study is needed to understand the long-term effects of climate change."
+      "meaning": "adj. 全面的，综合的",
+      "example": "The government released a comprehensive report on public health."
     },
     {
       "word": "conundrum",
@@ -101,8 +101,8 @@
     {
       "word": "meticulous",
       "ipa": "/məˈtɪkjələs/",
-      "meaning": "一丝不苟的， meticuloso",
-      "example": "The restoration of the ancient painting required meticulous attention to detail."
+      "meaning": "adj. 一丝不苟的，极仔细的",
+      "example": "The artist paid meticulous attention to every detail of the painting."
     },
     {
       "word": "paradigm",
@@ -119,9 +119,8 @@
     {
       "word": "pragmatic",
       "ipa": "/præɡˈmætɪk/",
-      "v": "adj.",
-      "meaning": "务实的，注重实效的",
-      "example": "We need a pragmatic approach to solve the housing crisis rather than relying on idealistic theories."
+      "meaning": "adj. 务实的，重实际的",
+      "example": "We need a pragmatic approach to solve this economic crisis."
     },
     {
       "word": "rebuttal",
@@ -169,9 +168,8 @@
     {
       "word": "benevolent",
       "ipa": "/bəˈnevələnt/",
-      "v": "adj.",
-      "meaning": "仁慈的，慈善的",
-      "example": "The museum was established thanks to a generous donation from a benevolent philanthropist."
+      "meaning": "adj. 仁慈的，慈善的",
+      "example": "The orphanage was funded by a benevolent local businessman."
     },
     {
       "word": "candid",
@@ -182,52 +180,45 @@
     },
     {
       "word": "deteriorate",
-      "ipa": "/dɪˈtɪriəreɪt/",
-      "v": "v.",
-      "meaning": "恶化，变坏",
-      "example": "Relations between the two neighboring countries have deteriorated sharply over the border dispute."
+      "ipa": "/dɪˈtɪəriəreɪt/",
+      "meaning": "v. 恶化，变坏",
+      "example": "Relations between the two countries began to deteriorate rapidly."
     },
     {
       "word": "eloquent",
       "ipa": "/ˈeləkwənt/",
-      "v": "adj.",
-      "meaning": "雄辩的，有说服力的",
-      "example": "She delivered an eloquent speech that moved the audience to a standing ovation."
+      "meaning": "adj. 雄辩的，有说服力的",
+      "example": "He delivered an eloquent speech that moved the audience to tears."
     },
     {
       "word": "feasible",
       "ipa": "/ˈfiːzəbl/",
-      "v": "adj.",
-      "meaning": "可行的，行得通的",
-      "example": "Building a high-speed railway through the mountainous terrain is technically feasible."
+      "meaning": "adj. 可行的，行得通的",
+      "example": "Building a bridge across the bay is economically feasible."
     },
     {
       "word": "gargantuan",
-      "ipa": "/ɡɑːrˈɡæntʃuən/",
-      "v": "adj.",
-      "meaning": "巨大的，庞大的",
-      "example": "Transitioning to renewable energy sources is a gargantuan task for industrialized nations."
+      "ipa": "/ɡɑːˈɡæntʃuən/",
+      "meaning": "adj. 巨大的，庞大的",
+      "example": "The company made a gargantuan profit in its first year."
     },
     {
       "word": "hypothesis",
-      "ipa": "/haɪˈpɑːθəsɪs/",
-      "v": "n.",
-      "meaning": "假设，假说",
-      "example": "The researchers designed an experiment to test their hypothesis regarding climate change."
+      "ipa": "/haɪˈpɒθəsɪs/",
+      "meaning": "n. 假设，假说",
+      "example": "The scientist conducted experiments to test her hypothesis."
     },
     {
       "word": "inevitable",
-      "ipa": "/ɪnˈevɪtəbl/",
-      "v": "adj.",
-      "meaning": "不可避免的，必然的",
-      "example": "With the rapid advancement of artificial intelligence, automation is virtually inevitable."
+      "ipa": "/ɪˈnevɪtəbl/",
+      "meaning": "adj. 不可避免的，必然的",
+      "example": "Changes in technology bring inevitable shifts in the job market."
     },
     {
       "word": "juxtapose",
-      "ipa": "/ˈdʒʌkstəpoʊz/",
-      "v": "v.",
-      "meaning": "把……并列，对比",
-      "example": "The exhibition juxtaposes classical paintings with modern digital art to highlight cultural evolution."
+      "ipa": "/ˌdʒʌkstəˈpəʊz/",
+      "meaning": "v. 并列，把...并置",
+      "example": "The exhibition juxtaposes modern art with ancient artifacts."
     },
     {
       "word": "labyrinth",
@@ -238,17 +229,15 @@
     },
     {
       "word": "notorious",
-      "ipa": "/noʊˈtɔːriəs/",
-      "v": "adj.",
-      "meaning": "臭名昭著的，声讯狼藉的",
-      "example": "The city is notorious for its heavy traffic congestion during peak commuting hours."
+      "ipa": "/nəʊˈtɔːriəs/",
+      "meaning": "adj. 臭名昭著的，声讯狼藉的",
+      "example": "The city is notorious for its heavy traffic congestion."
     },
     {
       "word": "obsolete",
-      "ipa": "/ˈɑːbsəliːt/",
-      "v": "adj.",
-      "meaning": "废弃的，过时的",
-      "example": "Traditional print media has become largely obsolete in the age of smartphones and social media."
+      "ipa": "/ˈɒbsəliːt/",
+      "meaning": "adj. 过时的，废弃的",
+      "example": "Traditional film cameras have become largely obsolete with the rise of smartphones."
     },
     {
       "word": "quaint",
@@ -274,22 +263,20 @@
     {
       "word": "tangible",
       "ipa": "/ˈtændʒəbl/",
-      "v": "adj.",
-      "meaning": "有形的，切实的",
-      "example": "The marketing campaign produced tangible results, boosting quarterly sales by twenty percent."
+      "meaning": "adj. 触得到的，有形的，切实的",
+      "example": "The new marketing strategy brought tangible results within weeks."
     },
     {
       "word": "zealous",
       "ipa": "/ˈzeləs/",
-      "v": "adj.",
-      "meaning": "热情的，狂热的",
-      "example": "The zealous environmental activists protested outside the corporate headquarters all night."
+      "meaning": "adj. 热情的，狂热的",
+      "example": "He was a zealous supporter of wildlife conservation."
     },
     {
       "word": "articulate",
       "ipa": "/ɑːˈtɪkjʊleɪt/",
-      "meaning": "善于表达的，明确阐述",
-      "example": "She was remarkably articulate during the panel discussion, defending her thesis with precision."
+      "meaning": "v. 清晰地表达；adj. 表达清晰的",
+      "example": "She was able to articulate her complex ideas clearly during the interview."
     },
     {
       "word": "autonomous",
@@ -384,8 +371,8 @@
     {
       "word": "scrutiny",
       "ipa": "/ˈskruːtəni/",
-      "meaning": "详细审查，监视",
-      "example": "Government spending is subject to intense public scrutiny."
+      "meaning": "n. 详细审查，仔细观察",
+      "example": "The politician's financial records came under intense public scrutiny."
     },
     {
       "word": "threshold",
@@ -396,14 +383,20 @@
     {
       "word": "unprecedented",
       "ipa": "/ʌnˈpresɪdentɪd/",
-      "meaning": "史无前例的，空前的",
-      "example": "The region experienced an unprecedented heatwave this summer."
+      "meaning": "adj. 前所未有的，空前的",
+      "example": "The region suffered an unprecedented drought this summer."
     },
     {
       "word": "vulnerable",
       "ipa": "/ˈvʌlnərəbl/",
-      "meaning": "易受伤害的，脆弱的",
-      "example": "Elderly populations are particularly vulnerable to extreme weather conditions."
+      "meaning": "adj. 易受伤害的，脆弱的",
+      "example": "Elderly people are particularly vulnerable to respiratory infections."
+    },
+    {
+      "word": "advocate",
+      "ipa": "/ˈædvəkeɪt/",
+      "meaning": "v. 提倡，主张；n. 拥护者",
+      "example": "Many environmentalists advocate a reduction in single-use plastics."
     }
   ]
 }
