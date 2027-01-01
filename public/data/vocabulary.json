@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "words": [
     {
       "word": "ubiquitous",
-      "ipa": "/juːˈbɪk.wɪ.təs/",
-      "meaning": "无处不在的",
-      "example": "Smartphones have become ubiquitous in modern life."
+      "ipa": "/juːˈbɪkwɪtəs/",
+      "meaning": "adj. 无处不在的",
+      "example": "Smartphones have become ubiquitous accessories in modern daily life."
     },
     {
       "word": "mitigate",
@@ -198,9 +198,9 @@
     },
     {
       "word": "gargantuan",
-      "ipa": "/ɡɑːˈɡæntʃuən/",
+      "ipa": "/ɡɑːrˈɡæntʃuən/",
       "meaning": "adj. 巨大的，庞大的",
-      "example": "The company made a gargantuan profit in its first year."
+      "example": "Transitioning to renewable energy requires a gargantuan financial investment."
     },
     {
       "word": "hypothesis",
@@ -397,6 +397,114 @@
       "ipa": "/ˈædvəkeɪt/",
       "meaning": "v. 提倡，主张；n. 拥护者",
       "example": "Many environmentalists advocate a reduction in single-use plastics."
+    },
+    {
+      "word": "arbitrate",
+      "ipa": "/ˈɑːrbɪtreɪt/",
+      "meaning": "v. 仲裁，调解",
+      "example": "An independent committee was set up to arbitrate the dispute between management and unions."
+    },
+    {
+      "word": "cognizant",
+      "ipa": "/ˈkɑːɡnɪzənt/",
+      "meaning": "adj. 意识到的，知晓的",
+      "example": "Politicians must be cognizant of public sentiment when drafting new legislation."
+    },
+    {
+      "word": "corroborate",
+      "ipa": "/kəˈrɑːbəreɪt/",
+      "meaning": "v. 证实，确证",
+      "example": "The witness was able to corroborate the defendant's alibi."
+    },
+    {
+      "word": "deleterious",
+      "ipa": "/ˌdeləˈtɪriəs/",
+      "meaning": "adj. 有害的，造成损害的",
+      "example": "Research highlights the deleterious effects of excessive screen time on children."
+    },
+    {
+      "word": "delineate",
+      "ipa": "/dɪˈlɪnieɪt/",
+      "meaning": "v. 勾勒，阐明，描述",
+      "example": "The report clearly delineates the steps required to achieve carbon neutrality."
+    },
+    {
+      "word": "efficacious",
+      "ipa": "/ˌefɪˈkeɪʃəs/",
+      "meaning": "adj. 有效的，灵验的",
+      "example": "Vaccination remains the most efficacious method for preventing the spread of the virus."
+    },
+    {
+      "word": "equanimity",
+      "ipa": "/ˌekwəˈnɪməti/",
+      "meaning": "n. 镇定，平心静气",
+      "example": "She handled the crisis with remarkable equanimity and professional grace."
+    },
+    {
+      "word": "exacerbate",
+      "ipa": "/ɪɡˈzæsərbeɪt/",
+      "meaning": "v. 加剧，恶化",
+      "example": "Failure to address housing shortages will only exacerbate urban poverty."
+    },
+    {
+      "word": "fastidious",
+      "ipa": "/fæˈstɪdiəs/",
+      "meaning": "adj. 挑剔的，一丝不苟的",
+      "example": "He maintained fastidious standards of cleanliness in his restaurant kitchen."
+    },
+    {
+      "word": "homogeneous",
+      "ipa": "/ˌhəʊməˈdʒiːniəs/",
+      "meaning": "adj. 同质的，均匀的",
+      "example": "Modern cities are rarely homogeneous; instead, they are vibrant cultural mosaics."
+    },
+    {
+      "word": "iconoclast",
+      "ipa": "/aɪˈkɑːnəklæst/",
+      "meaning": "n. 打破传统者，反传统者",
+      "example": "As an economic iconoclast, she challenged the core assumptions of free-market capitalism."
+    },
+    {
+      "word": "impetus",
+      "ipa": "/ˈɪmpɪtəs/",
+      "meaning": "n. 动力，推动力",
+      "example": "The pandemic provided the primary impetus for remote working arrangements."
+    },
+    {
+      "word": "inexorable",
+      "ipa": "/ɪnˈeksərəbl/",
+      "meaning": "adj. 不可阻挡的，无情的",
+      "example": "Many experts warn of the inexorable rise of artificial intelligence in the workplace."
+    },
+    {
+      "word": "magnanimous",
+      "ipa": "/mæɡˈnænɪməs/",
+      "meaning": "adj. 宽宏大量的，慷慨的",
+      "example": "He was magnanimous in victory, praising his opponents for a hard-fought match."
+    },
+    {
+      "word": "obviate",
+      "ipa": "/ˈɑːbvieɪt/",
+      "meaning": "v. 排除，消除（需要）",
+      "example": "Online banking helps obviate the need to visit physical bank branches."
+    },
+    {
+      "word": "perfunctory",
+      "ipa": "/pərˈfʌŋktəri/",
+      "meaning": "adj. 敷衍的，草率的",
+      "example": "She gave the safety instructions in a perfunctory manner without making eye contact."
+    },
+    {
+      "word": "recalcitrant",
+      "ipa": "/rɪˈkælsɪtrənt/",
+      "meaning": "adj. 顽抗的，桀骜不驯的",
+      "example": "The government adopted stricter regulations to deal with recalcitrant polluters."
+    },
+    {
+      "word": "specious",
+      "ipa": "/ˈspiːʃəs/",
+      "meaning": "adj. 貌似有理的，欺骗性的",
+      "example": "His argument sounded impressive, but upon closer inspection, it was entirely specious."
     }
   ]
 }
