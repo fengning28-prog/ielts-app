@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "words": [
     {
       "word": "ubiquitous",
@@ -181,7 +181,7 @@
     {
       "word": "deteriorate",
       "ipa": "/dɪˈtɪəriəreɪt/",
-      "meaning": "v. 恶化，变坏",
+      "meaning": "恶化，变坏",
       "example": "Relations between the two countries began to deteriorate rapidly."
     },
     {
@@ -211,8 +211,8 @@
     {
       "word": "inevitable",
       "ipa": "/ɪˈnevɪtəbl/",
-      "meaning": "adj. 不可避免的，必然的",
-      "example": "Changes in technology bring inevitable shifts in the job market."
+      "meaning": "不可避免的，必然发生的",
+      "example": "Change is an inevitable part of the technological evolution."
     },
     {
       "word": "juxtapose",
@@ -269,20 +269,20 @@
     {
       "word": "zealous",
       "ipa": "/ˈzeləs/",
-      "meaning": "adj. 热情的，狂热的",
-      "example": "He was a zealous supporter of wildlife conservation."
+      "meaning": "热情的，狂热的",
+      "example": "The zealous supporters cheered loudly for their favorite candidate."
     },
     {
       "word": "articulate",
-      "ipa": "/ɑːˈtɪkjʊleɪt/",
-      "meaning": "v. 清晰地表达；adj. 表达清晰的",
-      "example": "She was able to articulate her complex ideas clearly during the interview."
+      "ipa": "/ɑːˈtɪkjuleɪt/",
+      "meaning": "善于表达的；清楚地表达",
+      "example": "He was able to articulate his complex thoughts clearly during the interview."
     },
     {
       "word": "autonomous",
       "ipa": "/ɔːˈtɒnəməs/",
-      "meaning": "自主的，自治的",
-      "example": "The region gained autonomous status after years of political negotiation."
+      "meaning": "自治的，自主的",
+      "example": "The region was granted autonomous status after years of negotiation."
     },
     {
       "word": "breach",
@@ -298,21 +298,21 @@
     },
     {
       "word": "discrepancy",
-      "ipa": "/dɪsˈkrepəsi/",
-      "meaning": "不符，矛盾，差异",
-      "example": "Auditors discovered a significant discrepancy between the two financial reports."
+      "ipa": "/dɪˈskrepəsi/",
+      "meaning": "不符，差异，矛盾",
+      "example": "An accountant discovered a significant discrepancy in the financial records."
     },
     {
       "word": "eradicate",
       "ipa": "/ɪˈrædɪkeɪt/",
       "meaning": "根除，消灭",
-      "example": "Global health organizations are working tirelessly to eradicate polio."
+      "example": "Global efforts are underway to eradicate polio completely."
     },
     {
       "word": "formidable",
       "ipa": "/ˈfɔːmɪdəbl/",
-      "meaning": "可怕的，难对付的，强大的",
-      "example": "Entering the international market proved to be a formidable challenge for the startup."
+      "meaning": "可怕的，难对付的，令人敬畏的",
+      "example": "She proved to be a formidable competitor in the championship."
     },
     {
       "word": "gratifying",
@@ -335,8 +335,8 @@
     {
       "word": "jeopardize",
       "ipa": "/ˈdʒepədaɪz/",
-      "meaning": "危及，危害",
-      "example": "Skipping crucial safety checks could jeopardize the entire aerospace project."
+      "meaning": "危及，损害",
+      "example": "Careless driving can jeopardize not only your life but also others'."
     },
     {
       "word": "malady",
@@ -360,43 +360,43 @@
       "word": "prevalent",
       "ipa": "/ˈprevələnt/",
       "meaning": "普遍的，流行的",
-      "example": "Stress-related illnesses are increasingly prevalent among urban professionals."
+      "example": "Mobile phones are now prevalent among teenagers worldwide."
     },
     {
       "word": "rejuvenate",
       "ipa": "/rɪˈdʒuːvəneɪt/",
-      "meaning": "使恢复活力，使年轻",
-      "example": "The city council launched an initiative to rejuvenate the downtown shopping district."
+      "meaning": "使年轻，使恢复活力，革新",
+      "example": "The city council launched a project to rejuvenate the downtown area."
     },
     {
       "word": "scrutiny",
       "ipa": "/ˈskruːtəni/",
-      "meaning": "n. 详细审查，仔细观察",
-      "example": "The politician's financial records came under intense public scrutiny."
+      "meaning": "详细审查，仔细观察",
+      "example": "The company's financial statements came under close scrutiny."
     },
     {
       "word": "threshold",
       "ipa": "/ˈθreʃhəʊld/",
       "meaning": "门槛，界限，起点",
-      "example": "We are on the threshold of a major breakthrough in artificial intelligence."
+      "example": "She stood on the threshold of a promising new career."
     },
     {
       "word": "unprecedented",
       "ipa": "/ʌnˈpresɪdentɪd/",
-      "meaning": "adj. 前所未有的，空前的",
-      "example": "The region suffered an unprecedented drought this summer."
+      "meaning": "史无前例的，空前的",
+      "example": "The company experienced unprecedented growth over the last quarter."
     },
     {
       "word": "vulnerable",
       "ipa": "/ˈvʌlnərəbl/",
-      "meaning": "adj. 易受伤害的，脆弱的",
-      "example": "Elderly people are particularly vulnerable to respiratory infections."
+      "meaning": "易受攻击的，脆弱的",
+      "example": "Elderly people are particularly vulnerable to severe weather conditions."
     },
     {
       "word": "advocate",
       "ipa": "/ˈædvəkeɪt/",
-      "meaning": "v. 提倡，主张；n. 拥护者",
-      "example": "Many environmentalists advocate a reduction in single-use plastics."
+      "meaning": "提倡，主张，拥护",
+      "example": "Environmentalists advocate for stricter regulations on carbon emissions."
     },
     {
       "word": "arbitrate",
@@ -406,15 +406,15 @@
     },
     {
       "word": "cognizant",
-      "ipa": "/ˈkɑːɡnɪzənt/",
-      "meaning": "adj. 意识到的，知晓的",
-      "example": "Politicians must be cognizant of public sentiment when drafting new legislation."
+      "ipa": "/ˈkɒɡnɪzənt/",
+      "meaning": "意识到的，知晓的",
+      "example": "We must be cognizant of the potential risks involved in this project."
     },
     {
       "word": "corroborate",
-      "ipa": "/kəˈrɑːbəreɪt/",
-      "meaning": "v. 证实，确证",
-      "example": "The witness was able to corroborate the defendant's alibi."
+      "ipa": "/kəˈrɒbəreɪt/",
+      "meaning": "证实，确证",
+      "example": "Several witnesses came forward to corroborate her version of events."
     },
     {
       "word": "deleterious",
@@ -442,9 +442,9 @@
     },
     {
       "word": "exacerbate",
-      "ipa": "/ɪɡˈzæsərbeɪt/",
-      "meaning": "v. 加剧，恶化",
-      "example": "Failure to address housing shortages will only exacerbate urban poverty."
+      "ipa": "/ɪɡˈzæsəbeɪt/",
+      "meaning": "加剧，恶化（问题、局势等）",
+      "example": "Pollution in the city can exacerbate respiratory problems."
     },
     {
       "word": "fastidious",
@@ -505,6 +505,12 @@
       "ipa": "/ˈspiːʃəs/",
       "meaning": "adj. 貌似有理的，欺骗性的",
       "example": "His argument sounded impressive, but upon closer inspection, it was entirely specious."
+    },
+    {
+      "word": "alleviate",
+      "ipa": "/əˈliːvieɪt/",
+      "meaning": "减轻，缓和（痛苦、问题等）",
+      "example": "The new medication helped to alleviate her chronic pain."
     }
   ]
 }
